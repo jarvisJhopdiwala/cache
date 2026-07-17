@@ -32,11 +32,6 @@
   </properties>
   <dependencies>
     <dependency>
-      <artifactId>gson</artifactId>
-      <groupId>com.google.code.gson</groupId>
-      <version>2.11.0</version>
-    </dependency>
-    <dependency>
       <groupId>io.github.jarvisjhopdiwala</groupId>
       <artifactId>Lock</artifactId>
       <version>1.0.1</version>

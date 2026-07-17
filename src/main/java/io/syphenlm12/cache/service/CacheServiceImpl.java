@@ -1,6 +1,5 @@
 package io.syphenlm12.cache.service;
 
-import com.google.gson.Gson;
 import io.syphenlm12.cache.model.CacheEntry;
 import io.syphenlm12.cache.model.PutRequest;
 import io.syphenlm12.cache.policy.EvictionPolicy;
@@ -18,8 +17,6 @@ import lombok.val;
 import org.jetbrains.annotations.NotNull;
 
 public class CacheServiceImpl<K, V> implements CacheService<K, V> {
-
-  private static final Gson gson = new Gson();
 
   private static final int  LOCK_DISTRIBUTION = 1;
   private static final int  LOCK_EXPIRY_TIME  = 5;
@@ -150,12 +147,8 @@ public class CacheServiceImpl<K, V> implements CacheService<K, V> {
     }
   }
 
-  private String getKeyAsString(K key) {
-    return gson.toJson(key);
-  }
-
   private int getIndex(K key) {
-    return getIndex(getKeyAsString(key).hashCode());
+    return getIndex(key.hashCode());
   }
 
   private int getIndex(int key) {
